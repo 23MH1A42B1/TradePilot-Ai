@@ -1,0 +1,6 @@
+{
+  "name": "TradePilot AI",
+  "description": "Indian stock market intelligence platform for NSE and BSE featuring live benchmark snapshots, AI intraday predictions, technical candlestick analysis, watchlists, portfolio tracking, and an AI trading assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

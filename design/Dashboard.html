@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TradePilot AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a32b9905cd3b354===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#F8FAFC',
+        'sidebar-navy': '#101828',
+        'on-sidebar-navy': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-hover': '#1D2939',
+        'brand-purple': '#7047EB',
+        'brand-teal': '#14B8A6',
+        'light-primary': '#5726D2',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE5FF',
+        'light-on-primary-container': '#1F0060',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#003731',
+        'light-tertiary': '#813E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE3D3',
+        'light-on-tertiary-container': '#311300',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-gain': '#006E2D',
+        'light-on-gain': '#FFFFFF',
+        'light-gain-container': '#DCFCE7',
+        'light-on-gain-container': '#002109',
+        'light-loss': '#BF0715',
+        'light-on-loss': '#FFFFFF',
+        'light-loss-container': '#FEE2E2',
+        'light-on-loss-container': '#410002',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#CCBDFF',
+        'dark-on-primary': '#350097',
+        'dark-primary-container': '#7047EB',
+        'dark-on-primary-container': '#EDE5FF',
+        'dark-secondary': '#4FDBC8',
+        'dark-on-secondary': '#003731',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FFB787',
+        'dark-on-tertiary': '#502400',
+        'dark-tertiary-container': '#A55100',
+        'dark-on-tertiary-container': '#FFE3D3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1323',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#141B2C',
+        'dark-surface-dim': '#0B1323',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#060E1E',
+        'dark-surface-container-low': '#101828',
+        'dark-surface-container': '#182030',
+        'dark-surface-container-high': '#222A3B',
+        'dark-surface-container-highest': '#2D3546',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-gain': '#62DF7D',
+        'dark-on-gain': '#003914',
+        'dark-gain-container': '#005320',
+        'dark-on-gain-container': '#7FFC97',
+        'dark-loss': '#FFB4AB',
+        'dark-on-loss': '#690005',
+        'dark-loss-container': '#93000B',
+        'dark-on-loss-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-sidebar-navy/60 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Persistent Dark Navy Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-sidebar-navy text-on-sidebar-navy flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#7047EB"></rect>
+              <path d="M8 21L13.5 15.5L17.5 18.5L24 11" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M19.5 11H24V15.5" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-sidebar-navy leading-none">TradePilot AI</span>
+              <span class="font-label text-label-sm text-brand-teal mt-1">NSE · BSE Intelligence</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden text-sidebar-muted hover:text-on-sidebar-navy" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined text-title-lg">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-brand-purple text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../market-overview/MarketOverview.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            <span>Market Overview</span>
+          </a>
+          <a href="../ai-predictions/AiPredictions.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span>AI Predictions</span>
+          </a>
+          <a href="../stock-analysis/StockAnalysis.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">candlestick_chart</span>
+            <span>Stock Analysis</span>
+          </a>
+          <a href="../watchlist/Watchlist.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+            <span>Watchlist</span>
+          </a>
+          <a href="../portfolio/Portfolio.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+            <span>Portfolio</span>
+          </a>
+          <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+            <span>AI Assistant</span>
+          </a>
+          <a href="../news-insights/NewsInsights.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>News &amp; Insights</span>
+          </a>
+          <a href="../prediction-history/PredictionHistory.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span>Prediction History</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="p-gutter-sm rounded bg-sidebar-hover flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Market live" class="inline-block w-2 h-2 rounded-full bg-brand-teal"></span>
+              <span class="font-label text-label-sm text-on-sidebar-navy">Market Open · IST</span>
+            </div>
+            <span class="font-mono text-mono-sm text-brand-teal tabular-nums">14:42</span>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted">AI research only. No automated order execution.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Utility Header -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Dashboard</h1>
+        </div>
+
+        <!-- Global Stock Search -->
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full">
+            <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Search NSE or BSE stocks</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">search</span>
+              <input id="global-search" type="search" placeholder="Search NSE/BSE stocks (RELIANCE, TCS, INFY)..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:bg-light-surface dark:focus:bg-dark-surface focus:border-brand-purple focus:ring-1 focus:ring-brand-purple text-body-md font-body">
+            </div>
+          </label>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Market Exchange Selector -->
+          <div role="group" aria-label="Select exchange" class="inline-flex rounded bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" id="btn-nse" onclick="setExchange(&#39;NSE&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">NSE</button>
+            <button type="button" id="btn-bse" onclick="setExchange(&#39;BSE&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">BSE</button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" onclick="toggleNotifications()" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            </button>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">3</span>
+            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-lg p-gutter-md z-40">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AI Market Alerts</span>
+                <span class="font-label text-label-sm text-brand-purple">3 New</span>
+              </div>
+              <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">RELIANCE crossed ₹1,450 resistance</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Confidence 82% · 4m ago</span>
+                </li>
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">BANK NIFTY RSI above 64</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Momentum shift · 18m ago</span>
+                </li>
+                <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">TCS Q3 margin commentary released</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">News Impact: Bullish · 42m ago</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile -->
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AM</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Aarav Mehta</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-gutter-md lg:p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Market Overview Index Cards (4-column grid) -->
+        <section aria-labelledby="indices-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="indices-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Indian Market Indices</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Real-time benchmark snapshot across <span id="active-exchange-label">NSE</span> &amp; BSE</p>
+            </div>
+            <a href="../ai-predictions/AiPredictions.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-brand-purple transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Run AI Prediction</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- NIFTY 50 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NIFTY 50</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-gain-container dark:bg-dark-gain-container text-light-on-gain-container dark:text-dark-on-gain-container tabular-nums">+1.14%</span>
+              </header>
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">24,865.40</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-gain dark:text-dark-gain tabular-nums">+280.15 pts</p>
+                </div>
+                <svg class="w-24 h-10 shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                  <polyline points="2,32 18,28 34,30 48,20 64,22 80,12 94,6" stroke="#006E2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+            </article>
+
+            <!-- SENSEX -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SENSEX</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-gain-container dark:bg-dark-gain-container text-light-on-gain-container dark:text-dark-on-gain-container tabular-nums">+0.98%</span>
+              </header>
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">81,742.65</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-gain dark:text-dark-gain tabular-nums">+793.40 pts</p>
+                </div>
+                <svg class="w-24 h-10 shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                  <polyline points="2,30 16,32 32,24 48,26 64,16 80,14 94,8" stroke="#006E2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+            </article>
+
+            <!-- BANK NIFTY -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">BANK NIFTY</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-gain-container dark:bg-dark-gain-container text-light-on-gain-container dark:text-dark-on-gain-container tabular-nums">+1.42%</span>
+              </header>
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">53,418.90</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-gain dark:text-dark-gain tabular-nums">+748.25 pts</p>
+                </div>
+                <svg class="w-24 h-10 shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                  <polyline points="2,35 18,29 34,25 50,18 66,14 82,10 94,5" stroke="#006E2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+            </article>
+
+            <!-- NIFTY IT -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NIFTY IT</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-loss-container dark:bg-dark-loss-container text-light-on-loss-container dark:text-dark-on-loss-container tabular-nums">-0.46%</span>
+              </header>
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">42,190.15</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-loss dark:text-dark-loss tabular-nums">-194.80 pts</p>
+                </div>
+                <svg class="w-24 h-10 shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                  <polyline points="2,10 18,14 34,12 50,22 66,24 82,30 94,34" stroke="#BF0715" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Market Statistics + Featured AI Signal -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Market Sentiment & Volume -->
+          <article class="lg:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Market Sentiment &amp; Volume</h2>
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-gain-container dark:bg-dark-gain-container text-light-on-gain-container dark:text-dark-on-gain-container">Bullish Bias</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Composite Sentiment</span>
+                <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">68 / 100</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden flex">
+                <div class="h-full bg-light-gain dark:bg-dark-gain" style="width: 68%"></div>
+                <div class="h-full bg-brand-teal" style="width: 18%"></div>
+                <div class="h-full bg-light-loss dark:bg-dark-loss" style="width: 14%"></div>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>68% Bullish</span>
+                <span>18% Neutral</span>
+                <span>14% Bearish</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Market Volume</p>
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">₹94,280 Cr</p>
+                <p class="font-body text-body-sm text-light-gain dark:text-dark-gain tabular-nums">+12.4% vs 20D avg</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Advance / Decline</p>
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">1,482 / 694</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2.14 Breadth Ratio</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Intraday AI Spotlight -->
+          <article class="lg:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                </span>
+                <div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Top Intraday AI Signal · RELIANCE</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Illustrative ML forecast · Not financial advice</p>
+                </div>
+              </div>
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums">82% Confidence</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Price</p>
+                <p class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">₹1,450.00</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Direction</p>
+                <p class="font-title text-title-lg text-light-gain dark:text-dark-gain mt-1">Bullish</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Expected Range</p>
+                <p class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">₹1,465 – ₹1,485</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Support / Res.</p>
+                <p class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">₹1,432 / ₹1,490</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Driven by EMA-20 breakout, rising delivery volume (+28%), and RSI 61.4.</p>
+              <a href="../ai-predictions/AiPredictions.html" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Open Full Prediction →</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Top Gainers, Top Losers, Most Active -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg">
+          <!-- Top Gainers -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Top Gainers</h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Symbol</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">LTP</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Change</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TRENT</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹6,842.50</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-gain dark:text-dark-gain tabular-nums">+4.18%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ICICIBANK</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,328.40</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-gain dark:text-dark-gain tabular-nums">+3.05%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">RELIANCE</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,450.00</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-gain dark:text-dark-gain tabular-nums">+2.45%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SBIN</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹854.20</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-gain dark:text-dark-gain tabular-nums">+2.12%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Losers -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Top Losers</h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Symbol</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">LTP</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Change</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">WIPRO</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹562.10</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-loss dark:text-dark-loss tabular-nums">-1.84%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ASIANPAINT</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹2,418.75</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-loss dark:text-dark-loss tabular-nums">-1.42%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TECHM</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,694.30</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-loss dark:text-dark-loss tabular-nums">-0.96%</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SUNPHARMA</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,812.00</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-loss dark:text-dark-loss tabular-nums">-0.71%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Most Active -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Most Active by Volume</h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Symbol</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">LTP</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vol (M)</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">HDFCBANK</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,784.60</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">18.4M</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">TATAMOTORS</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹812.45</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">15.9M</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">RELIANCE</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,450.00</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14.2M</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">INFY</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">₹1,924.80</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">11.7M</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+    function toggleTheme() {
+      var html = document.documentElement;
+      var icon = document.getElementById('theme-icon');
+      var isDark = html.classList.toggle('dark');
+      icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+    function setExchange(ex) {
+      var nse = document.getElementById('btn-nse');
+      var bse = document.getElementById('btn-bse');
+      var label = document.getElementById('active-exchange-label');
+      if (label) label.textContent = ex;
+      if (ex === 'NSE') {
+        nse.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change';
+        bse.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change';
+      } else {
+        bse.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change';
+        nse.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change';
+      }
+    }
+    function toggleNotifications() {
+      document.getElementById('notif-popover').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>
