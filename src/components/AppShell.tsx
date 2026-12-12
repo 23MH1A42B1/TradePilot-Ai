@@ -19,6 +19,11 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; icon: string }> = [
   { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
   { id: 'market-overview', label: 'Market Overview', icon: 'monitoring' },
   { id: 'ai-predictions', label: 'AI Predictions', icon: 'auto_awesome' },
+  { id: 'ai-intraday-signals', label: 'AI Intraday Signals', icon: 'bolt' },
+  { id: 'options-chain', label: 'Options Chain', icon: 'table_chart' },
+  { id: 'options-signals', label: 'Options Signals', icon: 'call_split' },
+  { id: 'oi-analysis', label: 'OI Analysis', icon: 'bar_chart' },
+  { id: 'candlestick-scanner', label: 'Candlestick Scanner', icon: 'analytics' },
   { id: 'stock-analysis', label: 'Stock Analysis', icon: 'candlestick_chart' },
   { id: 'watchlist', label: 'Watchlist', icon: 'bookmark' },
   { id: 'portfolio', label: 'Portfolio', icon: 'account_balance_wallet' },
@@ -32,6 +37,11 @@ const PAGE_TITLES: Record<PageId, string> = {
   dashboard: 'Dashboard',
   'market-overview': 'Market Overview',
   'ai-predictions': 'AI Stock Predictions',
+  'ai-intraday-signals': 'AI Intraday Signals',
+  'options-chain': 'Options Chain Analysis',
+  'options-signals': 'CE / PE Options Signals',
+  'oi-analysis': 'Options Market Intelligence (OI Analysis)',
+  'candlestick-scanner': 'Candlestick Pattern Scanner',
   'stock-analysis': 'Advanced Stock Analysis',
   watchlist: 'Watchlist',
   portfolio: 'Portfolio',
@@ -39,6 +49,14 @@ const PAGE_TITLES: Record<PageId, string> = {
   'news-insights': 'News & Market Insights',
   'prediction-history': 'Prediction History',
   settings: 'Settings',
+};
+
+const SEARCH_PLACEHOLDERS: Partial<Record<PageId, string>> = {
+  'ai-intraday-signals': 'Search NIFTY, BANK NIFTY, SENSEX, RELIANCE...',
+  'options-chain': 'Search NSE/BSE F&O instruments...',
+  'options-signals': 'Search CE/PE opportunities...',
+  'oi-analysis': 'Search OI & Greeks by instrument...',
+  'candlestick-scanner': 'Search patterns or tickers...',
 };
 
 function getISTClock(): string {
@@ -134,7 +152,7 @@ export function AppShell({
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex flex-col gap-gutter-lg p-gutter-md">
+        <div className="flex flex-col gap-gutter-md p-gutter-md overflow-y-auto">
           {/* Brand Header */}
           <div className="flex items-center justify-between px-gutter-sm pt-gutter-xs">
             <button
@@ -194,14 +212,14 @@ export function AppShell({
                   type="button"
                   onClick={() => handleSelectNav(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change text-left whitespace-nowrap cursor-pointer ${
+                  className={`w-full flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded font-label text-label-md transition-colors duration-state-change text-left whitespace-nowrap cursor-pointer ${
                     isActive
                       ? 'bg-brand-purple text-light-on-primary'
                       : 'text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar-navy'
                   }`}
                 >
                   <span
-                    className={`material-symbols-outlined text-title-lg shrink-0 ${
+                    className={`material-symbols-outlined text-title-md shrink-0 ${
                       isActive ? 'material-symbols-filled' : ''
                     }`}
                     aria-hidden="true"
@@ -284,7 +302,10 @@ export function AppShell({
                       handleSelectStockFromSearch(searchResults[0].symbol);
                     }
                   }}
-                  placeholder="Search NSE/BSE stocks (RELIANCE, TCS, INFY)..."
+                  placeholder={
+                    SEARCH_PLACEHOLDERS[activePage] ??
+                    'Search NSE/BSE stocks (RELIANCE, TCS, INFY)...'
+                  }
                   className="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:bg-light-surface dark:focus:bg-dark-surface focus:border-brand-purple focus:outline-none focus:ring-1 focus:ring-brand-purple text-body-md font-body"
                 />
               </div>

@@ -9,10 +9,15 @@ import {
   INITIAL_WATCHLIST,
 } from './data/marketData';
 import { AiAssistantPage } from './pages/AiAssistantPage';
+import { AiIntradaySignalsPage } from './pages/AiIntradaySignalsPage';
 import { AiPredictionsPage } from './pages/AiPredictionsPage';
+import { CandlestickScannerPage } from './pages/CandlestickScannerPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { MarketOverviewPage } from './pages/MarketOverviewPage';
 import { NewsInsightsPage } from './pages/NewsInsightsPage';
+import { OiAnalysisPage } from './pages/OiAnalysisPage';
+import { OptionsChainPage } from './pages/OptionsChainPage';
+import { OptionsSignalsPage } from './pages/OptionsSignalsPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { PredictionHistoryPage } from './pages/PredictionHistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -33,6 +38,11 @@ const VALID_PAGES: PageId[] = [
   'dashboard',
   'market-overview',
   'ai-predictions',
+  'ai-intraday-signals',
+  'options-chain',
+  'options-signals',
+  'oi-analysis',
+  'candlestick-scanner',
   'stock-analysis',
   'watchlist',
   'portfolio',
@@ -225,6 +235,16 @@ export default function App() {
             onRecordPrediction={handleRecordPrediction}
           />
         );
+      case 'ai-intraday-signals':
+        return <AiIntradaySignalsPage />;
+      case 'options-chain':
+        return <OptionsChainPage />;
+      case 'options-signals':
+        return <OptionsSignalsPage />;
+      case 'oi-analysis':
+        return <OiAnalysisPage />;
+      case 'candlestick-scanner':
+        return <CandlestickScannerPage onNavigate={handleNavigate} />;
       case 'stock-analysis':
         return (
           <StockAnalysisPage
